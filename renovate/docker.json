@@ -1,9 +1,11 @@
 {
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["github>iamvikshan/.github//renovate/base"],
   "packageRules": [
     {
-      "description": "Group Docker updates",
+      "description": "Group non-major Docker updates",
       "matchManagers": ["dockerfile", "docker-compose"],
+      "matchUpdateTypes": ["minor", "patch", "digest"],
       "groupName": "docker-dependencies"
     }
   ]

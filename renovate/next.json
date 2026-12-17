@@ -1,30 +1,66 @@
 {
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["github>iamvikshan/.github//renovate/typescript"],
   "packageRules": [
     {
-      "description": "Group core React engine, icons, and shared state management tools",
-      "matchPackageNames": ["react", "react-dom", "react-is", "zustand"],
-      "matchPackagePatterns": ["^react-icons", "^framer-motion", "^motion"],
-      "labels": ["dependencies", "react"]
+      "description": "Label core React, icons, motion, and state packages",
+      "matchPackageNames": [
+        "react",
+        "react-dom",
+        "react-is",
+        "zustand",
+        "/^react-icons/",
+        "/^framer-motion/",
+        "/^motion/"
+      ],
+      "addLabels": ["react"]
     },
     {
-      "description": "Group Next.js core frameworks and common utilities across platforms",
-      "matchPackageNames": ["next"],
-      "matchPackagePatterns": ["^next-", "^@vercel/", "next-themes"],
-      "labels": ["dependencies", "nextjs"]
+      "description": "Group major React ecosystem updates",
+      "matchPackageNames": [
+        "react",
+        "react-dom",
+        "react-is",
+        "zustand",
+        "/^react-icons/",
+        "/^framer-motion/",
+        "/^motion/"
+      ],
+      "matchUpdateTypes": ["major"],
+      "groupName": "react-major"
     },
     {
-      "description": "Unified Database Group: Combines MongoDB and Supabase into a singular backend update track",
-      "matchPackageNames": ["mongodb", "supabase"],
-      "matchPackagePatterns": ["^@supabase/"],
-      "groupName": "databases and backend-as-a-service",
-      "labels": ["dependencies", "database"]
+      "description": "Label Next.js and Vercel packages",
+      "matchPackageNames": ["next", "next-themes", "/^next-/", "/^@vercel\\//"],
+      "addLabels": ["nextjs"]
     },
     {
-      "description": "Shared Data Visualization tracking for projects using ApexCharts or Recharts",
+      "description": "Group major Next.js and Vercel updates",
+      "matchPackageNames": ["next", "next-themes", "/^next-/", "/^@vercel\\//"],
+      "matchUpdateTypes": ["major"],
+      "groupName": "nextjs-major"
+    },
+    {
+      "description": "Label MongoDB and Supabase packages",
+      "matchPackageNames": ["mongodb", "supabase", "/^@supabase\\//"],
+      "addLabels": ["database"]
+    },
+    {
+      "description": "Group major database and BaaS updates",
+      "matchPackageNames": ["mongodb", "supabase", "/^@supabase\\//"],
+      "matchUpdateTypes": ["major"],
+      "groupName": "databases-major"
+    },
+    {
+      "description": "Label data visualization packages",
       "matchPackageNames": ["apexcharts", "react-apexcharts", "recharts"],
-      "groupName": "data visualization frameworks",
-      "labels": ["dependencies", "charts"]
+      "addLabels": ["charts"]
+    },
+    {
+      "description": "Group major data visualization updates",
+      "matchPackageNames": ["apexcharts", "react-apexcharts", "recharts"],
+      "matchUpdateTypes": ["major"],
+      "groupName": "charts-major"
     }
   ]
 }
