@@ -1,9 +1,11 @@
 {
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["github>iamvikshan/.github//renovate/base"],
   "packageRules": [
     {
-      "description": "Group Pub (Dart/Flutter) updates",
+      "description": "Group non-major Pub (Dart/Flutter) updates",
       "matchManagers": ["pub"],
+      "matchUpdateTypes": ["minor", "patch", "digest"],
       "groupName": "pub-dependencies"
     }
   ]

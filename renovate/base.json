@@ -1,82 +1,64 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": "Base Renovate configuration for all iamvikshan repositories.",
-  "extends": ["config:recommended", ":semanticCommits"],
+  "extends": ["config:recommended"],
   "baseBranches": ["main"],
+  "timezone": "Africa/Nairobi",
+  "schedule": ["* 0-6 1,15 * *"],
   "automerge": true,
   "minimumReleaseAge": "3 days",
-  "prConcurrentLimit": 0,
-  "prHourlyLimit": 0,
+  "prConcurrentLimit": 4,
+  "prHourlyLimit": 2,
   "pinDigests": false,
   "labels": ["dependencies"],
   "assignees": ["iamvikshan"],
   "semanticCommits": "enabled",
   "semanticCommitType": "chore",
   "dependencyDashboard": true,
-  "schedule": ["before 4am every weekday"],
-  "timezone": "Africa/Nairobi",
   "rebaseWhen": "conflicted",
   "rangeStrategy": "bump",
-  "separateMinorPatch": true,
+  "separateMinorPatch": false,
   "separateMajorMinor": true,
   "lockFileMaintenance": {
-    "enabled": true
+    "enabled": true,
+    "schedule": ["* 0-6 1 * *"],
+    "automerge": true
   },
-
   "packageRules": [
     {
-      "description": "Production dependencies get a 3-day minimum release age",
-      "matchDepTypes": ["dependencies"],
-      "minimumReleaseAge": "3 days"
+      "description": "Disable automerge for all major updates",
+      "matchUpdateTypes": ["major"],
+      "automerge": false
     },
     {
-      "description": "Disable automerge for major updates of production dependencies",
+      "description": "Group production major updates and mark as fix",
       "matchDepTypes": ["dependencies"],
       "matchUpdateTypes": ["major"],
-      "automerge": false,
       "semanticCommitType": "fix",
       "groupName": "production-dependencies-major"
     },
     {
-      "description": "Group production dependencies minor/patch updates",
+      "description": "Group all non-major production dependencies",
       "matchDepTypes": ["dependencies"],
       "matchUpdateTypes": ["minor", "patch", "digest"],
       "groupName": "production-dependencies-minor-patch"
     },
     {
-      "description": "Group development dependencies",
+      "description": "Group all non-major dev dependencies",
       "matchDepTypes": ["devDependencies"],
-      "groupName": "devDependencies"
+      "matchUpdateTypes": ["minor", "patch", "digest"],
+      "groupName": "dev-dependencies-minor-patch"
     },
     {
-      "description": "Group GitHub Actions updates",
+      "description": "Group all non-major GitHub Actions updates",
       "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["minor", "patch", "digest"],
       "groupName": "github-actions"
     },
     {
-      "description": "Group semantic-release ecosystem",
-      "matchPackagePatterns": [
-        "^@semantic-release/",
-        "^semantic-release",
-        "^conventional-changelog"
-      ],
-      "groupName": "semantic-release ecosystem"
-    },
-    {
-      "description": "restrict conventional-changelog-conventionalcommits due to semantic-release parser incompatibility",
+      "description": "Restrict conventional-changelog-conventionalcommits due to semantic-release parser incompatibility",
       "matchPackageNames": ["conventional-changelog-conventionalcommits"],
       "allowedVersions": "<10.0.0"
-    },
-    {
-      "groupName": "linters and formatters",
-      "matchPackageNames": [
-        "husky",
-        "oxlint",
-        "oxlint-tsgolint",
-        "oxfmt",
-        "lint-staged"
-      ],
-      "matchPackagePatterns": ["^oxlint", "^oxfmt", "eslint"]
     }
   ],
   "vulnerabilityAlerts": {

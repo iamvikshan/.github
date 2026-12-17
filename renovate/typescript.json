@@ -1,14 +1,22 @@
 {
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["github>iamvikshan/.github//renovate/base"],
   "packageRules": [
     {
-      "groupName": "TypeScript and types",
-      "matchPackageNames": ["typescript", "/^@types/"]
+      "description": "Label TypeScript and @types packages",
+      "matchPackageNames": ["typescript", "/^@types\\//"],
+      "addLabels": ["typescript"]
     },
     {
-      "description": "Group data validation libraries",
-      "matchPackagePatterns": ["zod"],
-      "groupName": "zod ecosystem"
+      "description": "Group major TypeScript and @types updates",
+      "matchPackageNames": ["typescript", "/^@types\\//"],
+      "matchUpdateTypes": ["major"],
+      "groupName": "typescript-major"
+    },
+    {
+      "description": "Label Zod ecosystem packages",
+      "matchPackageNames": ["zod", "/^zod-/"],
+      "addLabels": ["zod"]
     }
   ]
 }
