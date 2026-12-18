@@ -1,10 +1,14 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": "Base Renovate configuration for all iamvikshan repositories.",
-  "extends": ["config:recommended"],
+  "extends": [
+    "config:recommended",
+    "abandonments:recommended",
+    "helpers:pinGitHubActionDigestsToSemver"
+  ],
   "baseBranches": ["main"],
   "timezone": "Africa/Nairobi",
-  "schedule": ["* 0-6 1,15 * *"],
+  "schedule": ["* 0-2 * * 1"],
   "automerge": true,
   "minimumReleaseAge": "3 days",
   "prConcurrentLimit": 4,
@@ -21,8 +25,10 @@
   "separateMajorMinor": true,
   "lockFileMaintenance": {
     "enabled": true,
-    "schedule": ["* 0-6 1 * *"],
-    "automerge": true
+    "schedule": ["* 0-2 1 * *"],
+    "automerge": true,
+    "automergeType": "pr",
+    "platformAutomerge": true
   },
   "packageRules": [
     {
