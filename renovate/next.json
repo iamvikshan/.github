@@ -16,29 +16,9 @@
       "addLabels": ["react"]
     },
     {
-      "description": "Group major React ecosystem updates",
-      "matchPackageNames": [
-        "react",
-        "react-dom",
-        "react-is",
-        "zustand",
-        "/^react-icons/",
-        "/^framer-motion/",
-        "/^motion/"
-      ],
-      "matchUpdateTypes": ["major"],
-      "groupName": "react-major"
-    },
-    {
       "description": "Label Next.js and Vercel packages",
       "matchPackageNames": ["next", "next-themes", "/^next-/", "/^@vercel\\//"],
       "addLabels": ["nextjs"]
-    },
-    {
-      "description": "Group major Next.js and Vercel updates",
-      "matchPackageNames": ["next", "next-themes", "/^next-/", "/^@vercel\\//"],
-      "matchUpdateTypes": ["major"],
-      "groupName": "nextjs-major"
     },
     {
       "description": "Label MongoDB and Supabase packages",
@@ -46,21 +26,9 @@
       "addLabels": ["database"]
     },
     {
-      "description": "Group major database and BaaS updates",
-      "matchPackageNames": ["mongodb", "supabase", "/^@supabase\\//"],
-      "matchUpdateTypes": ["major"],
-      "groupName": "databases-major"
-    },
-    {
       "description": "Label data visualization packages",
       "matchPackageNames": ["apexcharts", "react-apexcharts", "recharts"],
       "addLabels": ["charts"]
-    },
-    {
-      "description": "Group major data visualization updates",
-      "matchPackageNames": ["apexcharts", "react-apexcharts", "recharts"],
-      "matchUpdateTypes": ["major"],
-      "groupName": "charts-major"
     }
   ]
 }

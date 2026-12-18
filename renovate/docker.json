@@ -7,6 +7,12 @@
       "matchManagers": ["dockerfile", "docker-compose"],
       "matchUpdateTypes": ["minor", "patch", "digest"],
       "groupName": "docker-dependencies"
+    },
+    {
+      "description": "Group major Docker updates",
+      "matchManagers": ["dockerfile", "docker-compose"],
+      "matchUpdateTypes": ["major"],
+      "groupName": "docker-dependencies-major"
     }
   ]
 }
