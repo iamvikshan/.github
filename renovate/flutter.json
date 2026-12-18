@@ -7,6 +7,12 @@
       "matchManagers": ["pub"],
       "matchUpdateTypes": ["minor", "patch", "digest"],
       "groupName": "pub-dependencies"
+    },
+    {
+      "description": "Group major Pub (Dart/Flutter) updates",
+      "matchManagers": ["pub"],
+      "matchUpdateTypes": ["major"],
+      "groupName": "pub-dependencies-major"
     }
   ]
 }

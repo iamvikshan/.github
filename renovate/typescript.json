@@ -8,12 +8,6 @@
       "addLabels": ["typescript"]
     },
     {
-      "description": "Group major TypeScript and @types updates",
-      "matchPackageNames": ["typescript", "/^@types\\//"],
-      "matchUpdateTypes": ["major"],
-      "groupName": "typescript-major"
-    },
-    {
       "description": "Label Zod ecosystem packages",
       "matchPackageNames": ["zod", "/^zod-/"],
       "addLabels": ["zod"]

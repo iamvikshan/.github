@@ -9,7 +9,7 @@
   "minimumReleaseAge": "3 days",
   "prConcurrentLimit": 4,
   "prHourlyLimit": 2,
-  "pinDigests": false,
+  "pinDigests": true,
   "labels": ["dependencies"],
   "assignees": ["iamvikshan"],
   "semanticCommits": "enabled",
@@ -31,29 +31,34 @@
       "automerge": false
     },
     {
-      "description": "Group production major updates and mark as fix",
+      "description": "Mark production major updates as fixes",
       "matchDepTypes": ["dependencies"],
       "matchUpdateTypes": ["major"],
-      "semanticCommitType": "fix",
-      "groupName": "production-dependencies-major"
+      "semanticCommitType": "fix"
     },
     {
-      "description": "Group all non-major production dependencies",
-      "matchDepTypes": ["dependencies"],
+      "description": "Group all non-major npm updates",
+      "matchManagers": ["npm"],
       "matchUpdateTypes": ["minor", "patch", "digest"],
-      "groupName": "production-dependencies-minor-patch"
+      "groupName": "npm-non-major"
     },
     {
-      "description": "Group all non-major dev dependencies",
-      "matchDepTypes": ["devDependencies"],
-      "matchUpdateTypes": ["minor", "patch", "digest"],
-      "groupName": "dev-dependencies-minor-patch"
+      "description": "Group all major npm updates",
+      "matchManagers": ["npm"],
+      "matchUpdateTypes": ["major"],
+      "groupName": "npm-major"
     },
     {
       "description": "Group all non-major GitHub Actions updates",
       "matchManagers": ["github-actions"],
       "matchUpdateTypes": ["minor", "patch", "digest"],
       "groupName": "github-actions"
+    },
+    {
+      "description": "Group major GitHub Actions updates",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["major"],
+      "groupName": "github-actions-major"
     },
     {
       "description": "Restrict conventional-changelog-conventionalcommits due to semantic-release parser incompatibility",
