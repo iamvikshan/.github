@@ -1,7 +1,7 @@
-# Reusable GitHub Actions & Workflows
+# Reusable GitHub Actions
 
-This directory publishes reusable composite actions and reusable workflows. Use
-the references below to call them from other workflows/repositories.
+This directory publishes reusable composite actions. Use the references below to
+call them from other workflows/repositories.
 
 ---
 

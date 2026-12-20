@@ -24,8 +24,5 @@ Other files/folders included in this repository are:
 
 - [actions](./.github/actions) contains my reusable GitHub Actions.
 
-- [workflows](./.github/workflows) contains my CI/CD workflows and other
-  automation tasks.
-
 - [renovate](./renovate/) contains my Renovate configurations for automating
   dependency updates.
