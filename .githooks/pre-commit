@@ -1,0 +1,14 @@
+#!/usr/bin/env sh
+set -e
+if [ "${GITHOOKS_SKIP:-}" = "1" ]; then
+  echo "GITHOOKS_SKIP=1; skipping pre-commit hooks"
+  exit 0
+fi
+sh "$(git rev-parse --show-toplevel)/.githooks/sentry.sh" || exit $?
+if command -v bun >/dev/null 2>&1; then
+  echo "Running bun fmt --staged..."
+  bun fmt --staged
+else
+  echo "[error] bun not found; install Bun to format staged files" >&2
+  exit 1
+fi

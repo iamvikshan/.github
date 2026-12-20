@@ -1,9 +1,9 @@
 #!/usr/bin/env sh
 # sentry.sh - enforces expected git author and committer identity
 
-# skip in ci or when husky is disabled
-if [ "${CI:-}" = "true" ] || [ -n "${GITHUB_ACTIONS:-}" ] || [ -n "${GITLAB_CI:-}" ] || [ "${HUSKY:-}" = "0" ]; then
-  echo "identity guard skipped in ci or husky=0"
+# skip in ci or when githooks are disabled
+if [ "${CI:-}" = "true" ] || [ -n "${GITHUB_ACTIONS:-}" ] || [ -n "${GITLAB_CI:-}" ] || [ "${GITHOOKS_SKIP:-}" = "1" ]; then
+  echo "identity guard skipped in ci or GITHOOKS_SKIP=1"
   exit 0
 fi
 

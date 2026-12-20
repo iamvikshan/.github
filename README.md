@@ -19,16 +19,10 @@ adopted across my repos:
 
 Other files/folders included in this repository are:
 
-- [cla.json](./signatures/cla.json) contains the list of users who have signed
-  my CLA
-
 - [scripts](./scripts) contains my personal scripts for shell setup, Git
   authentication, and other utilities.
 
 - [actions](./.github/actions) contains my reusable GitHub Actions.
-
-- [workflows](./.github/workflows) contains my CI/CD workflows and other
-  automation tasks.
 
 - [renovate](./renovate/) contains my Renovate configurations for automating
   dependency updates.
