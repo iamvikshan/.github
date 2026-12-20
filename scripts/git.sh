@@ -674,7 +674,7 @@ if [ -n "$REPO_ROOT" ]; then
                 # switching away from Husky would silently disable its hooks; refuse and explain instead
                 case "$hooks_path" in
                     .husky|.husky/_|"$REPO_ROOT/.husky"|"$REPO_ROOT/.husky/_")
-                        husky_hooks="$(find "$REPO_ROOT/.husky" -maxdepth 1 -type f 2>/dev/null || true)"
+                        husky_hooks="$(find "$REPO_ROOT/.husky" -maxdepth 1 ! -type d ! -name sentry.sh 2>/dev/null || true)"
                         [ -z "$husky_hooks" ] ||
                             log_fail "existing Husky hooks would stop running: $(printf '%s' "$husky_hooks" | tr '\n' ' ')move their checks into .githooks (or chain them from .githooks/pre-commit), set core.hooksPath to .githooks yourself, then rerun setup."
                         ;;
