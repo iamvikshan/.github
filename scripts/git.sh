@@ -614,18 +614,25 @@ if [ -n "$REPO_ROOT" ]; then
         log_fail "sentry.sh unavailable and no local copy exists."
     fi
 
-    # pre-commit: never overwrite; make sure it calls the guard
+    # pre-commit: never overwrite; fail closed on obsolete .husky/sentry.sh calls,
+    # otherwise verify or prepend the canonical .githooks/sentry.sh guard call
     if [ ! -e "$HOOK" ] && [ ! -L "$HOOK" ]; then
         printf '#!/usr/bin/env sh\nset -e\n%s\n' "$GUARD_CALL" > "$HOOK"
         chmod +x "$HOOK"
         log_ok "created .githooks/pre-commit with identity guard."
+    elif awk '
+        /^[[:space:]]*#/ { next }
+        /\.husky\/sentry\.sh/ { stale = 1 }
+        END { exit !stale }
+    ' "$HOOK"; then
+        log_fail ".githooks/pre-commit still calls obsolete .husky/sentry.sh; replace it with: $GUARD_CALL"
     elif awk '
         /^[[:space:]]*set -e[[:space:]]*$/ { errexit = 1; next }
         /^[[:space:]]*set \+e[[:space:]]*$/ { errexit = 0; next }
         {
             line = $0
             exits = sub(/[[:space:]]+\|\| exit \$\?[[:space:]]*$/, "", line)
-            if (line ~ /^[[:space:]]*sh[[:space:]]+([^[:space:]]*sentry\.sh|".*sentry\.sh")[[:space:]]*$/ && (errexit || exits)) protected = 1
+            if ((errexit || exits) && (line ~ /^[[:space:]]*sh[[:space:]]+(\.\/)?\.githooks\/sentry\.sh[[:space:]]*$/ || line ~ /^[[:space:]]*sh[[:space:]]+"(\.\/)?\.githooks\/sentry\.sh"[[:space:]]*$/ || line ~ /^[[:space:]]*sh[[:space:]]+"\$\(git rev-parse --show-toplevel\)\/\.githooks\/sentry\.sh"[[:space:]]*$/)) protected = 1
         }
         END { exit !protected }
     ' "$HOOK"; then
@@ -674,9 +681,12 @@ if [ -n "$REPO_ROOT" ]; then
                 # switching away from Husky would silently disable its hooks; refuse and explain instead
                 case "$hooks_path" in
                     .husky|.husky/_|"$REPO_ROOT/.husky"|"$REPO_ROOT/.husky/_")
-                        husky_hooks="$(find "$REPO_ROOT/.husky" -maxdepth 1 ! -type d ! -name sentry.sh 2>/dev/null || true)"
-                        [ -z "$husky_hooks" ] ||
-                            log_fail "existing Husky hooks would stop running: $(printf '%s' "$husky_hooks" | tr '\n' ' ')move their checks into .githooks (or chain them from .githooks/pre-commit), set core.hooksPath to .githooks yourself, then rerun setup."
+                        if [ -d "$REPO_ROOT/.husky" ]; then
+                            husky_hooks="$(find "$REPO_ROOT/.husky" -maxdepth 1 ! -type d ! -name sentry.sh)" ||
+                                log_fail "failed to inspect existing .husky hooks; migrate them to .githooks and set core.hooksPath to .githooks manually."
+                            [ -z "$husky_hooks" ] ||
+                                log_fail "existing Husky hooks would stop running: $(printf '%s' "$husky_hooks" | tr '\n' ' ')move their checks into .githooks (or chain them from .githooks/pre-commit), set core.hooksPath to .githooks yourself, then rerun setup."
+                        fi
                         ;;
                 esac
                 git config --local core.hooksPath .githooks
