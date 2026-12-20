@@ -19,9 +19,6 @@ adopted across my repos:
 
 Other files/folders included in this repository are:
 
-- [cla.json](./signatures/cla.json) contains the list of users who have signed
-  my CLA
-
 - [scripts](./scripts) contains my personal scripts for shell setup, Git
   authentication, and other utilities.
 
