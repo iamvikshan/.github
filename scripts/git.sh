@@ -565,8 +565,8 @@ else
     log_warn "skipping remote updates due to unmatched or incomplete repository coordinates."
 fi
 
-# 10. husky: identity guard (always refreshed) + one guard call in pre-commit
-GUARD_CALL='sh "$(git rev-parse --show-toplevel)/.husky/sentry.sh" || exit $?'
+# 10. githooks: identity guard (always refreshed) + one guard call in pre-commit
+GUARD_CALL='sh "$(git rev-parse --show-toplevel)/.githooks/sentry.sh" || exit $?'
 
 # returns 1 on any failure and never exits, so the caller decides
 fetch_executable() {
@@ -595,18 +595,18 @@ shell_shebang_ok() {
 }
 
 if [ -n "$REPO_ROOT" ]; then
-    HUSKY_DIR="$REPO_ROOT/.husky"
-    HOOK="$HUSKY_DIR/pre-commit"
-    GUARD="$HUSKY_DIR/sentry.sh"
-    mkdir -p "$HUSKY_DIR"
-    [ ! -d "$HOOK" ] || log_fail ".husky/pre-commit is a directory; move it aside and rerun setup."
+    HOOKS_DIR="$REPO_ROOT/.githooks"
+    HOOK="$HOOKS_DIR/pre-commit"
+    GUARD="$HOOKS_DIR/sentry.sh"
+    mkdir -p "$HOOKS_DIR"
+    [ ! -d "$HOOK" ] || log_fail ".githooks/pre-commit is a directory; move it aside and rerun setup."
 
     git config --local sentry.expected-name "$GIT_AUTHOR_NAME"
     git config --local sentry.expected-email "$GIT_AUTHOR_EMAIL"
 
     # guard: always refresh; keep an existing copy only if the fetch fails
-    if fetch_executable "${REPO_RAW_ROOT}/.husky/sentry.sh" "$GUARD" ".husky/sentry.sh"; then
-        log_ok "refreshed .husky/sentry.sh."
+    if fetch_executable "${REPO_RAW_ROOT}/.githooks/sentry.sh" "$GUARD" ".githooks/sentry.sh"; then
+        log_ok "refreshed .githooks/sentry.sh."
     elif [ -f "$GUARD" ]; then
         chmod +x "$GUARD" || log_fail "failed to mark existing sentry.sh executable."
         log_warn "using existing sentry.sh, which may be stale."
@@ -618,7 +618,7 @@ if [ -n "$REPO_ROOT" ]; then
     if [ ! -e "$HOOK" ] && [ ! -L "$HOOK" ]; then
         printf '#!/usr/bin/env sh\nset -e\n%s\n' "$GUARD_CALL" > "$HOOK"
         chmod +x "$HOOK"
-        log_ok "created .husky/pre-commit with identity guard."
+        log_ok "created .githooks/pre-commit with identity guard."
     elif awk '
         /^[[:space:]]*set -e[[:space:]]*$/ { errexit = 1; next }
         /^[[:space:]]*set \+e[[:space:]]*$/ { errexit = 0; next }
@@ -632,7 +632,7 @@ if [ -n "$REPO_ROOT" ]; then
         log_ok "pre-commit already calls the identity guard."
     else
         [ ! -L "$HOOK" ] ||
-            log_fail ".husky/pre-commit is a symlink; editing it would change a shared file. add this line by hand: $GUARD_CALL"
+            log_fail ".githooks/pre-commit is a symlink; editing it would change a shared file. add this line by hand: $GUARD_CALL"
         first="$(head -n 1 "$HOOK")"
         has_shebang=false
         case "$first" in
@@ -656,7 +656,7 @@ if [ -n "$REPO_ROOT" ]; then
         mv -f "$tmp" "$HOOK"
         log_ok "added identity guard call to existing pre-commit."
     fi
-    [ -L "$HOOK" ] || [ -x "$HOOK" ] || chmod +x "$HOOK" || log_fail "failed to mark .husky/pre-commit executable."
+    [ -L "$HOOK" ] || [ -x "$HOOK" ] || chmod +x "$HOOK" || log_fail "failed to mark .githooks/pre-commit executable."
 
     # Ensure the configured hooks directory reaches the identity guard.
     hooks_path="$(git config --path --get core.hooksPath 2>/dev/null || true)"
@@ -666,19 +666,13 @@ if [ -n "$REPO_ROOT" ]; then
             /*) ;;
             *) hook_candidate="$REPO_ROOT/$hook_candidate" ;;
         esac
-        [ -f "$hook_candidate" ] && [ -x "$hook_candidate" ] || return 1
-        [ "$hook_candidate" -ef "$HOOK" ] && return 0
-        [ "$hook_candidate" -ef "$HUSKY_DIR/_/pre-commit" ] &&
-            [ -x "$HUSKY_DIR/_/h" ] &&
-            grep -qF '. "$(dirname "$0")/h"' "$hook_candidate" &&
-            grep -qF 's=$(dirname "$(dirname "$0")")/$s' "$HUSKY_DIR/_/h" &&
-            grep -qF 'sh -e "$s" "$@"' "$HUSKY_DIR/_/h"
+        [ -f "$hook_candidate" ] && [ -x "$hook_candidate" ] && [ "$hook_candidate" -ef "$HOOK" ]
     }
     if [ -z "$hooks_path" ] || ! hooks_reach_guard; then
         case "$hooks_path" in
-            ""|.husky|.husky/_|"$HUSKY_DIR"|"$HUSKY_DIR/_")
-                git config --local core.hooksPath .husky
-                hooks_path=.husky
+            ""|.githooks|"$HOOKS_DIR"|.husky|.husky/_|"$REPO_ROOT/.husky"|"$REPO_ROOT/.husky/_")
+                git config --local core.hooksPath .githooks
+                hooks_path=.githooks
                 ;;
             *) log_fail "configured core.hooksPath does not reach the identity hook." ;;
         esac

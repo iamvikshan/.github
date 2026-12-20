@@ -1,14 +1,11 @@
 {
   "scripts": {
-    "f": "oxfmt --write .",
-    "f:check": "oxfmt --check .",
-    "prepare": "test -d .git && husky || true",
+    "f": "bun fmt",
+    "f:changed": "bun fmt --changed",
+    "f:check": "bun fmt --list-different",
+    "f:staged": "bun fmt --staged",
+    "prepare": "test -d .git && git config core.hooksPath .githooks || true",
     "bs": "chmod +x scripts/bootstrap.sh && scripts/bootstrap.sh"
   },
-  "dependencies": {},
-  "devDependencies": {
-    "husky": "^9.1.7",
-    "lint-staged": "^17.7.0",
-    "oxfmt": "^0.82.0"
-  }
+  "dependencies": {}
 }
