@@ -1,6 +1,6 @@
 {
   "name": "Ubuntu + Bun",
-  "image": "vikshan/bun:latest",
+  "image": "vikshan/bun:latest@sha256:b62952b4721c9ef23db19ce2cc823148926508f0ab8db6159835aa0408c25935",
   "customizations": {
     "vscode": {
       "extensions": [
