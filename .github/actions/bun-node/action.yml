@@ -24,12 +24,12 @@ runs:
   using: 'composite'
   steps:
     - name: Setup Node.js
-      uses: actions/setup-node@v7.2.0
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       with:
         node-version: ${{ inputs.node-version }}
 
     - name: Setup Bun and install dependencies
-      uses: iamvikshan/.github/.github/actions/bun@main
+      uses: iamvikshan/.github/.github/actions/bun@c2df815bca1e290ef03467c6cd82c3461d21b119 # main
       with:
         working-directory: ${{ inputs.working-directory }}
         install-paths: ${{ inputs.install-paths }}
