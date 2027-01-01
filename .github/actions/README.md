@@ -36,17 +36,19 @@ Builds and deploys an Astro static site to GitHub Pages using Bun.
 
 ### 2. Setup Bun & Install (`bun`)
 
-Sets up the latest version of Bun and installs package dependencies. It supports
-workspace escaping validation, relative path resolution, and
-single-directory/monorepo paths.
+Sets up Bun and installs package dependencies. It supports version selection,
+dependency caching, workspace escaping validation, relative path resolution,
+and single-directory/monorepo paths.
 
 #### Inputs
 
-| Input               | Description                                                                         | Required | Default |
-| :------------------ | :---------------------------------------------------------------------------------- | :------: | :------ |
-| `working-directory` | The directory to install dependencies in (if `install-paths` is empty)              |    No    | `"."`   |
-| `install-paths`     | Newline-separated paths to install dependencies in (relative to the workspace root) |    No    | `""`    |
-| `install-args`      | Newline-separated Bun install arguments                                             |    No    | `""`    |
+| Input               | Description                                                                         | Required | Default    |
+| :------------------ | :---------------------------------------------------------------------------------- | :------: | :--------- |
+| `bun-version`       | Bun version to set up                                                               |    No    | `"latest"` |
+| `cache`             | Cache `~/.bun/install/cache` when `bun.lock` is present (enabled by default)        |    No    | `"true"`   |
+| `working-directory` | The directory to install dependencies in (if `install-paths` is empty)              |    No    | `"."`      |
+| `install-paths`     | Newline-separated paths to install dependencies in (relative to the workspace root) |    No    | `""`       |
+| `install-args`      | Newline-separated Bun install arguments                                             |    No    | `""`       |
 
 #### Usage Examples
 
