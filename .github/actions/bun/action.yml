@@ -9,7 +9,7 @@ inputs:
     description:
       'Whether to cache ~/.bun/install/cache when bun.lock is present'
     required: false
-    default: 'false'
+    default: 'true'
   working-directory:
     description:
       'The directory to install dependencies in (if install-paths is empty)'
@@ -29,6 +29,7 @@ runs:
   using: 'composite'
   steps:
     - name: Setup Bun
+      id: setup-bun
       uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
       with:
         bun-version: ${{ inputs.bun-version }}
@@ -38,9 +39,9 @@ runs:
       uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: ~/.bun/install/cache
-        key: ${{ runner.os }}-bun-${{ inputs.bun-version }}-${{ hashFiles('**/bun.lock') }}
+        key: ${{ runner.os }}-bun-${{ steps.setup-bun.outputs.bun-version }}-${{ hashFiles('**/bun.lock') }}
         restore-keys: |
-          ${{ runner.os }}-bun-${{ inputs.bun-version }}-
+          ${{ runner.os }}-bun-${{ steps.setup-bun.outputs.bun-version }}-
           ${{ runner.os }}-bun-
 
     - name: Install dependencies
